@@ -27,7 +27,9 @@
 
 본편과 썸네일은 사용자가 지정한 기준 인형 원본이나 채널 작업 폴더의 `channel-assets/robot-reference.png`를 참조합니다. 두 곳 모두에 없을 때만 처음 한 번 확인합니다. 원본은 사용자가 로컬에만 보관하며 공개 저장소에 포함하지 않습니다. [캐릭터 연출과 검수 방법](ssamtube-skill/references/02-channel-style.md#캐릭터)에 따라 직전 편과 몸짓을 비교하고 두 가지 크기로 줄여 확인합니다.
 
-본편에서는 대사와 상황, 감정, 대상에 따라 매번 손과 관절, 표정과 시선, 구도와 타이밍을 새로 연출합니다. 썸네일 예시나 정해진 동작을 돌려 쓰지 않습니다. [연기 원본을 준비](ssamtube-skill/references/06-recording-editing.md#본편-연기-원본-만들기)하고 [음성에 맞춰 재생](ssamtube-skill/scripts/README.md#본편-연기-재생)합니다. 실습 녹화는 가리지 않습니다. 직전 등장과 다른 편을 비교하고 음성 포함 1배속으로 본편을 끝까지 검수한 뒤에 완성합니다.
+본편·썸네일·사용자에게 보여 줄 시안과 동작 시험의 캐릭터 원화는 반드시 **Nano Banana 3(3.0)**로 만듭니다. 매번 기준 인형 원본을 첨부해 장면별로 새로 생성하고 원본과 실제 영상 컷을 나란히 대조합니다. 지정 모델을 쓸 수 없으면 사유를 알리고 사용자 동의 없이 대체하지 않습니다.
+
+본편에서는 대사와 상황, 감정, 대상에 따라 매번 손과 관절, 표정과 시선, 구도와 타이밍을 새로 연출합니다. 썸네일 예시나 정해진 동작을 돌려 쓰지 않습니다. 검증한 원화로 [부위별 애니메이션을 제작](ssamtube-skill/references/06-recording-editing.md#본편-연기-원본-만들기)하고 [음성에 맞춰 재생](ssamtube-skill/scripts/README.md#본편-연기-재생)합니다. 실습 녹화는 가리지 않습니다. 직전 등장과 다른 편을 비교하고 음성 포함 1배속으로 본편을 끝까지 검수한 뒤에 완성합니다.
 
 ## 주요 기능
 
@@ -134,7 +136,7 @@ mkdir -p ~/.gemini/config/skills && cp -r ssamtube-skill ~/.gemini/config/skills
 | Python 3, Pillow, numpy, ffmpeg | 스크립트 실행 |
 | [Pretendard](https://github.com/orioncactus/pretendard) 글꼴 | 썸네일과 장면 글자(`FONT_DIR`로 지정) |
 | 음성 생성 도구(예: ElevenLabs) | 내레이션 |
-| 원본 이미지를 참조할 수 있는 생성 도구 | 썸네일용으로 Nano Banana 3를 우선 검토하고 이용 가능 여부와 비용에 따라 선택 |
+| Nano Banana 3 (`gemini-nano-banana-3`) | 캐릭터 원화 제작 전 모델과 예상 사용량·비용을 확인해 알리고 제작 내역 기록 |
 | 화면 녹화 도구(예: Recordly) | 시연 녹화 |
 | 시연할 AI 도구(예: ChatGPT 앱) | 예시 프롬프트 실행 |
 | 넉넉한 저장 공간 | 녹화 원본과 결과물 |

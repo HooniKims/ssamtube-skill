@@ -31,7 +31,7 @@ python3 -m pip install pillow numpy   # 없을 때만
 
 ## 썸네일에서 카드와 로봇 배치하기
 
-`templates/thumbnail.json`을 시안별로 복사한다. `font_dir`, `card_image`(실제 결과물), `character`(이번 동작의 투명 PNG), `out` 경로는 JSON 파일 기준이다. 기준 인형 원본은 캐릭터를 만들 때 참조한다.
+`templates/thumbnail.json`을 시안별로 복사한다. `font_dir`, `card_image`(실제 결과물), `character`(이번 동작의 투명 PNG), `out` 경로는 JSON 파일 기준이다. 캐릭터 원화는 매번 기준 인형 원본을 첨부해 Nano Banana 3로 새로 만든다.
 
 예를 들어 로봇이 카드 뒤에서 고개를 내밀게 하려면 아래 항목을 바꿔 프로젝트의 `design/thumbnail-b.json`으로 저장한다. 스킬 폴더 경로를 `SKILL_DIR`에 지정한 뒤 프로젝트 폴더에서 `python3 "$SKILL_DIR/scripts/make_thumbnail.py" design/thumbnail-b.json`을 실행한다. 카드와 로봇의 비율에 맞춰 여백을 조절한다.
 
@@ -56,7 +56,7 @@ python3 -m pip install pillow numpy   # 없을 때만
 
 ## 본편 연기 재생
 
-`scene_templates.py demo`에 넘긴 캐릭터 PNG는 정지 시안에만 표시한다. 영상은 [직접 제작한 연기 원본](../references/06-recording-editing.md#본편-연기-원본-만들기)이 필요하다. `ActorSequence`는 동작을 만들거나 선택하지 않는다. 매 컷 독립적으로 제작한 투명 프레임을 음성 시각에 맞춰 원래 속도로 한 번 재생한다.
+`scene_templates.py demo`에 넘긴 캐릭터 PNG는 정지 시안에만 표시한다. 영상에는 [검증한 Nano Banana 3 원화로 제작한 연속 프레임](../references/06-recording-editing.md#본편-연기-원본-만들기)이 필요하다. `ActorSequence`는 동작을 만들거나 선택하지 않는다. 매 컷 독립적으로 제작한 투명 프레임을 음성 시각에 맞춰 원래 속도로 한 번 재생한다.
 
 기본 대본은 그대로 둔다. 이번 회차의 `narration/script.json`에서 실제 연기가 있는 `concept` 장면에만 `lines`와 같은 수준으로 `actor`를 추가한다. 아래 숫자는 연결 시험용이다. 동작과 타이밍은 매번 새로 정한다.
 
