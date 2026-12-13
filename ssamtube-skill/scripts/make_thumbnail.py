@@ -23,7 +23,24 @@ def main(cfg_path):
     im = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(im)
 
-    # 결과물 캡처 카드(오른쪽 위, 살짝 기울임)
+    def paste_character():
+        ch_path = path(cfg.get("character", ""))
+        if not ch_path or not os.path.exists(ch_path):
+            return
+        rb = Image.open(ch_path).convert("RGBA")
+        rh = int(cfg.get("character_height", 380)) * S
+        rb = rb.resize((int(rb.width * rh / rb.height), rh), Image.LANCZOS)
+        x = W - rb.width - int(cfg.get("character_right", 20)) * S
+        y = H - rh - int(cfg.get("character_bottom", 8)) * S
+        im.paste(rb, (x, y), rb)
+
+    behind = cfg.get("character_behind_card", False)
+    if not isinstance(behind, bool):
+        raise ValueError("character_behind_card 값은 true 또는 false여야 합니다.")
+    if behind:
+        paste_character()
+
+    # 결과물 캡처 카드의 여백은 회전한 뒤의 테두리를 기준으로 한다.
     card_path = path(cfg.get("card_image", ""))
     if card_path and os.path.exists(card_path):
         mp = Image.open(card_path).convert("RGB")
@@ -43,17 +60,13 @@ def main(cfg_path):
         al = Image.new("L", (card.width + 2 * pad, card.height + 2 * pad), 0)
         al.paste(card.split()[3].point(lambda v: int(v * 0.30)), (pad, pad))
         al = al.filter(ImageFilter.GaussianBlur(14 * S))
-        cx, cy = W - card.width - 14 * S, 40 * S
+        cx = W - card.width - int(cfg.get("card_right", 14)) * S
+        cy = int(cfg.get("card_top", 40)) * S
         im.paste(Image.new("RGB", al.size, (60, 50, 30)), (cx - pad + 6 * S, cy - pad + 14 * S), al)
         im.paste(card, (cx, cy), card)
 
-    # 캐릭터(오른쪽 아래)
-    ch_path = path(cfg.get("character", ""))
-    if ch_path and os.path.exists(ch_path):
-        rb = Image.open(ch_path).convert("RGBA")
-        rh = int(cfg.get("character_height", 380)) * S
-        rb = rb.resize((int(rb.width * rh / rb.height), rh), Image.LANCZOS)
-        im.paste(rb, (W - rb.width - 20 * S, H - rh - 8 * S), rb)
+    if not behind:
+        paste_character()
 
     x0 = 64 * S
     # 칩

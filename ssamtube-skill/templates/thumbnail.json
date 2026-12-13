@@ -8,5 +8,13 @@
   "sub2": "5000년 역사 지도까지",
   "card_image": "<결과물 캡처 경로, 없으면 빈 문자열>",
   "card_crop": [0.0, 0.0, 1.0, 1.0],
-  "character": "<투명 배경 캐릭터 PNG 경로, 없으면 빈 문자열>"
+  "card_width": 430,
+  "card_rotate": -5,
+  "card_right": 14,
+  "card_top": 40,
+  "character": "<이번 시안의 투명 배경 캐릭터 PNG 경로, 없으면 빈 문자열>",
+  "character_height": 380,
+  "character_right": 20,
+  "character_bottom": 8,
+  "character_behind_card": false
 }
