@@ -46,7 +46,7 @@ def screen_mask():
 
 
 def screen(img):
-    """녹화 캡처 한 장을 녹화 자리 크기로 맞추고 모서리를 둥글게. (움직이는 장면은 overlay_recording.py로 넣는다)"""
+    """캡처 한 장을 녹화 자리 크기로 맞춘다. 시안과 썸네일용이다. 실습 장면은 overlay_recording.py로 실제 녹화를 넣는다."""
     im = img.convert("RGB").resize((SW, SH), Image.LANCZOS).convert("RGBA")
     im.putalpha(screen_mask())
     return im
