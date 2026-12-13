@@ -1,0 +1,7 @@
+# Codex용 선택 설정. 다른 에이전트는 이 파일을 무시한다.
+interface:
+  display_name: "쌤튜브: 선생님 대상 유튜브 영상"
+  short_description: "주제 하나로 조사부터 업로드 준비까지, 후니킴 채널 10분 영상 제작"
+  default_prompt: "이 주제로 선생님 대상 10분 유튜브 영상을 만들어 줘: "
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,12 @@
+{
+  "font_dir": "<Pretendard otf 폴더>",
+  "out": "thumbnail.png",
+  "chip": "선생님을 위한 10분",
+  "title1": "GPT-6.3 Astra",
+  "title2": "직접 시켜 봤어요",
+  "sub1": "영상 보고 소리 듣는 AI부터",
+  "sub2": "5000년 역사 지도까지",
+  "card_image": "<결과물 캡처 경로, 없으면 빈 문자열>",
+  "card_crop": [0.0, 0.0, 1.0, 1.0],
+  "character": "<투명 배경 캐릭터 PNG 경로, 없으면 빈 문자열>"
+}
