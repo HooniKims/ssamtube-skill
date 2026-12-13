@@ -132,7 +132,7 @@ mkdir -p ~/.gemini/config/skills && cp -r ssamtube-skill ~/.gemini/config/skills
 | 이미지 생성 도구(예: Gemini) | 캐릭터 |
 | 화면 녹화 도구(예: Recordly) | 시연 녹화 |
 | 시연할 AI 도구(예: ChatGPT 앱) | 예시 프롬프트 실행 |
-| 넉넉한 저장 공간(외장 디스크 권장) | 녹화 원본과 결과물 |
+| 넉넉한 저장 공간 | 녹화 원본과 결과물 |
 
 없는 도구가 있으면 에이전트가 그 단계를 알려 주고 할 수 있는 단계부터 진행합니다.
 
@@ -142,7 +142,7 @@ mkdir -p ~/.gemini/config/skills && cp -r ssamtube-skill ~/.gemini/config/skills
 
 - `references/02-channel-style.md`: 색, 글꼴, 장면 틀, 썸네일 배치
 - `scripts/make_thumbnail.py`, `scripts/motion_engine.py`: 색 값
-- `SKILL.md`, `agent-rules/`: 채널 이름과 저장 위치(기본 외장 디스크 이름 `exDisk`)
+- `SKILL.md`, `agent-rules/`: 채널 이름
 
 ## 출처와 라이선스
 
